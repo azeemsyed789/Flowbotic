@@ -1,8 +1,8 @@
-# Autoflow Studio
+# Flowbotic
 
 ## Overview
 
-Autoflow Studio is a no-code web platform that transforms n8n JSON workflows into interactive web applications with monetization capabilities. Users can import workflows, auto-generate dynamic forms, create shareable apps, and publish them in a community marketplace. The platform features a dual monetization model: $19/month subscription for creators plus 20% commission on app sales, with secure payment processing and automatic revenue sharing for published applications.
+Flowbotic is a no-code web platform that transforms n8n JSON workflows into interactive web applications with monetization capabilities. Users can import workflows, auto-generate dynamic forms, create shareable apps, and publish them in a community marketplace. The platform features a dual monetization model: $19/month subscription for creators plus 20% commission on app sales, with secure payment processing and automatic revenue sharing for published applications.
 
 ## User Preferences
 

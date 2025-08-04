@@ -65,7 +65,7 @@ export default function Home() {
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6" data-testid="text-hero-title">
-            Autoflow Studio
+            Flowbotic
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-4 max-w-3xl mx-auto">
@@ -138,7 +138,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-foreground mb-4">See It In Action</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore our demo applications to see how Autoflow Studio transforms workflows into powerful web apps
+            Explore our demo applications to see how Flowbotic transforms workflows into powerful web apps
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export default function Home() {
       <div className="bg-muted/30 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose Autoflow Studio?</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose Flowbotic?</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

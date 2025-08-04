@@ -75,7 +75,7 @@ export default function About() {
           <Zap className="h-8 w-8 text-primary-foreground" />
         </div>
         <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="text-page-title">
-          About Autoflow Studio
+          About Flowbotic
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
           Transform your n8n automation workflows into beautiful, interactive web applications with zero backend complexity.

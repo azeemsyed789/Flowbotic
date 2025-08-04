@@ -32,7 +32,7 @@ export default function Navigation() {
               <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
                 <Zap className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="ml-3 text-xl font-bold text-foreground">Autoflow Studio</span>
+              <span className="ml-3 text-xl font-bold text-foreground">Flowbotic</span>
             </Link>
             <div className="hidden md:ml-10 md:flex md:space-x-8">
               {navItems.map((item) => (
