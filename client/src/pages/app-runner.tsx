@@ -402,8 +402,8 @@ export default function AppRunner() {
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/" data-testid="link-breadcrumb-dashboard">
-              Dashboard
+            <BreadcrumbLink href="/store" data-testid="link-breadcrumb-store">
+              App Store
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />

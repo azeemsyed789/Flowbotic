@@ -16,8 +16,9 @@ export default function Navigation() {
   };
 
   const navItems = [
-    { path: '/', label: 'Dashboard' },
-    { path: '/import', label: 'Import' },
+    { path: '/', label: 'Home' },
+    { path: '/store', label: 'App Store' },
+    { path: '/create', label: 'Create' },
     { path: '/about', label: 'About' },
   ];
 

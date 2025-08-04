@@ -5,24 +5,43 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navigation from "@/components/layout/navigation";
+import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
-import Import from "@/pages/import";
+import Create from "@/pages/import";
 import AppRunner from "@/pages/app-runner";
 import About from "@/pages/about";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      <Switch>
-        <Route path="/" component={Dashboard} />
-        <Route path="/import" component={Import} />
-        <Route path="/apps/:id" component={AppRunner} />
-        <Route path="/about" component={About} />
-        <Route component={NotFound} />
-      </Switch>
-    </div>
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/store">
+        <div className="min-h-screen bg-background">
+          <Navigation />
+          <Dashboard />
+        </div>
+      </Route>
+      <Route path="/create">
+        <div className="min-h-screen bg-background">
+          <Navigation />
+          <Create />
+        </div>
+      </Route>
+      <Route path="/apps/:id">
+        <div className="min-h-screen bg-background">
+          <Navigation />
+          <AppRunner />
+        </div>
+      </Route>
+      <Route path="/about">
+        <div className="min-h-screen bg-background">
+          <Navigation />
+          <About />
+        </div>
+      </Route>
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 

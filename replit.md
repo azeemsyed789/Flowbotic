@@ -7,15 +7,17 @@ Autoflow Studio is a no-code web platform that transforms uploaded n8n JSON work
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Navigation structure: Introduction page first, then create app page, then app store.
 
 ## System Architecture
 
 ### Frontend Architecture
 - **Framework**: React with TypeScript for type safety and component-based development
-- **Routing**: Wouter for lightweight client-side routing
+- **Routing**: Wouter for lightweight client-side routing with structured page flow (Home → Create → Store)
 - **Styling**: Tailwind CSS with shadcn/ui component library for consistent design system
 - **State Management**: React Query (@tanstack/react-query) for server state and caching
 - **Form Handling**: React Hook Form with Zod validation for type-safe form management
+- **Page Structure**: Landing page introduction, dedicated create app page, centralized app store dashboard
 
 ### Client-Side Data Storage
 - **Primary Storage**: Browser localStorage for persisting imported workflows and application data

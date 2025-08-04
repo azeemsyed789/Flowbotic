@@ -85,10 +85,10 @@ export default function Dashboard() {
               <Download className="mr-2 h-4 w-4" />
               Export All
             </Button>
-            <Link href="/import">
-              <Button data-testid="button-import-workflow">
+            <Link href="/create">
+              <Button data-testid="button-create-app">
                 <Plus className="mr-2 h-4 w-4" />
-                Import Workflow
+                Create New App
               </Button>
             </Link>
           </div>
@@ -199,10 +199,10 @@ export default function Dashboard() {
                   }
                 </p>
                 {filter === 'user' && (
-                  <Link href="/import">
+                  <Link href="/create">
                     <Button>
                       <Plus className="mr-2 h-4 w-4" />
-                      Import Workflow
+                      Create App
                     </Button>
                   </Link>
                 )}

@@ -22,7 +22,7 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 
-export default function Import() {
+export default function Create() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
@@ -137,7 +137,7 @@ export default function Import() {
       description: `${newApp.name} has been added to your app store.`,
     });
 
-    setLocation('/');
+    setLocation('/store');
   };
 
   return (
@@ -146,13 +146,13 @@ export default function Import() {
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/" data-testid="link-breadcrumb-dashboard">
-              Dashboard
+            <BreadcrumbLink href="/" data-testid="link-breadcrumb-home">
+              Home
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Import Workflow</BreadcrumbPage>
+            <BreadcrumbPage>Create App</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -160,7 +160,7 @@ export default function Import() {
       {/* Page Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground" data-testid="text-page-title">
-          Import n8n Workflow
+          Create Your App
         </h1>
         <p className="mt-2 text-muted-foreground">
           Upload your n8n JSON workflow file to create an interactive web application
@@ -365,7 +365,7 @@ export default function Import() {
               <Button 
                 type="button" 
                 variant="outline"
-                onClick={() => setLocation('/')}
+                onClick={() => setLocation('/store')}
                 data-testid="button-cancel"
               >
                 <ChevronLeft className="h-4 w-4 mr-2" />

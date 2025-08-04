@@ -211,19 +211,19 @@ export default function About() {
       <div className="text-center">
         <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Get Started?</h2>
         <p className="text-muted-foreground mb-8">
-          Import your first n8n workflow and see the magic happen.
+          Create your first app from an n8n workflow and see the magic happen.
         </p>
         <div className="flex justify-center space-x-4">
-          <Link href="/import">
-            <Button size="lg" data-testid="button-import-first-workflow">
+          <Link href="/create">
+            <Button size="lg" data-testid="button-create-first-app">
               <Plus className="mr-2 h-5 w-5" />
-              Import Your First Workflow
+              Create Your First App
             </Button>
           </Link>
-          <Link href="/">
-            <Button variant="outline" size="lg" data-testid="button-browse-demos">
+          <Link href="/store">
+            <Button variant="outline" size="lg" data-testid="button-browse-store">
               <Eye className="mr-2 h-5 w-5" />
-              Browse Demo Apps
+              Browse App Store
             </Button>
           </Link>
         </div>
