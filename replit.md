@@ -2,7 +2,7 @@
 
 ## Overview
 
-Autoflow Studio is a no-code web platform that transforms n8n JSON workflows into interactive web applications with monetization capabilities. Users can import workflows, auto-generate dynamic forms, create shareable apps, and publish them in a community marketplace. The platform features a dual monetization model: $29/month subscription for creators plus 20% commission on app sales, with secure payment processing and automatic revenue sharing for published applications.
+Autoflow Studio is a no-code web platform that transforms n8n JSON workflows into interactive web applications with monetization capabilities. Users can import workflows, auto-generate dynamic forms, create shareable apps, and publish them in a community marketplace. The platform features a dual monetization model: $19/month subscription for creators plus 20% commission on app sales, with secure payment processing and automatic revenue sharing for published applications.
 
 ## User Preferences
 
@@ -42,7 +42,7 @@ Navigation structure: Introduction page first, then create app page, then app st
 - **Result Display**: Formatted response presentation with JSON output
 
 ### Monetization System
-- **Dual Pricing Model**: $29/month subscription for platform access plus 20% commission on app sales
+- **Dual Pricing Model**: $19/month subscription for platform access plus 20% commission on app sales
 - **Revenue Sharing**: Automatic payment processing with 80% creator retention, 20% platform commission
 - **Marketplace Integration**: Community app store with pricing, ratings, and download metrics
 - **Payment Processing**: Stripe integration ready for subscription and transaction handling

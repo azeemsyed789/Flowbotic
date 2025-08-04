@@ -209,7 +209,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <Card className="text-center border-2 border-primary/20">
               <CardContent className="p-8">
-                <div className="text-4xl font-bold text-primary mb-2">$29</div>
+                <div className="text-4xl font-bold text-primary mb-2">$19</div>
                 <div className="text-muted-foreground mb-4">/month</div>
                 <h3 className="text-xl font-semibold mb-4">Platform Access</h3>
                 <p className="text-muted-foreground">

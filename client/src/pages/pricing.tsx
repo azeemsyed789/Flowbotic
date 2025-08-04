@@ -32,7 +32,7 @@ export default function Pricing() {
             </CardTitle>
             <div className="flex items-center justify-center space-x-2">
               <span className="text-4xl font-bold text-foreground" data-testid="text-platform-price">
-                $29
+                $19
               </span>
               <span className="text-muted-foreground">/month</span>
             </div>
@@ -117,9 +117,9 @@ export default function Pricing() {
                 <Check className="h-5 w-5 text-green-500 mr-3" />
                 <span>Revenue analytics</span>
               </li>
-              <li className="flex items-center" data-testid="feature-tax-handling">
+              <li className="flex items-center" data-testid="feature-fraud-protection">
                 <Check className="h-5 w-5 text-green-500 mr-3" />
-                <span>Tax handling</span>
+                <span>Fraud protection</span>
               </li>
             </ul>
             <div className="mt-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
@@ -144,7 +144,7 @@ export default function Pricing() {
             </div>
             <h3 className="text-xl font-semibold mb-2">Subscribe Monthly</h3>
             <p className="text-muted-foreground">
-              Pay $29/month to access the platform and create unlimited apps from your n8n workflows
+              Pay $19/month to access the platform and create unlimited apps from your n8n workflows
             </p>
           </div>
           <div className="text-center">
@@ -174,14 +174,7 @@ export default function Pricing() {
           Frequently Asked Questions
         </h2>
         <div className="space-y-6">
-          <Card>
-            <CardContent className="pt-6">
-              <h3 className="font-semibold mb-2">Do I need to pay the monthly fee to use apps?</h3>
-              <p className="text-muted-foreground">
-                No, the monthly fee is only for creators who want to build and publish apps. Anyone can use published apps from the store.
-              </p>
-            </CardContent>
-          </Card>
+
           <Card>
             <CardContent className="pt-6">
               <h3 className="font-semibold mb-2">How do payouts work?</h3>
