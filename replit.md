@@ -2,7 +2,7 @@
 
 ## Overview
 
-Autoflow Studio is a no-code web platform that transforms uploaded n8n JSON workflows into interactive frontend web applications. The platform allows users to import workflows, auto-generate user interfaces based on workflow inputs, execute workflows via webhooks, and manage all created applications in a personal dashboard. It includes demo applications to showcase platform capabilities and supports exporting workflows back to JSON format.
+Autoflow Studio is a no-code web platform that transforms n8n JSON workflows into interactive web applications with monetization capabilities. Users can import workflows, auto-generate dynamic forms, create shareable apps, and publish them in a community marketplace. The platform features a dual monetization model: $29/month subscription for creators plus 20% commission on app sales, with secure payment processing and automatic revenue sharing for published applications.
 
 ## User Preferences
 
@@ -17,7 +17,7 @@ Navigation structure: Introduction page first, then create app page, then app st
 - **Styling**: Tailwind CSS with shadcn/ui component library for consistent design system
 - **State Management**: React Query (@tanstack/react-query) for server state and caching
 - **Form Handling**: React Hook Form with Zod validation for type-safe form management
-- **Page Structure**: Landing page introduction, dedicated create app page, centralized app store dashboard
+- **Page Structure**: Landing page introduction, dedicated create app page, centralized app store dashboard, comprehensive pricing page
 
 ### Client-Side Data Storage
 - **Primary Storage**: Browser localStorage for persisting imported workflows and application data
@@ -40,6 +40,12 @@ Navigation structure: Introduction page first, then create app page, then app st
 - **Webhook Integration**: Direct HTTP POST requests to n8n webhook URLs
 - **Real-time Feedback**: Loading states and success/error handling for workflow execution
 - **Result Display**: Formatted response presentation with JSON output
+
+### Monetization System
+- **Dual Pricing Model**: $29/month subscription for platform access plus 20% commission on app sales
+- **Revenue Sharing**: Automatic payment processing with 80% creator retention, 20% platform commission
+- **Marketplace Integration**: Community app store with pricing, ratings, and download metrics
+- **Payment Processing**: Stripe integration ready for subscription and transaction handling
 
 ### Development Infrastructure
 - **Build System**: Vite for fast development and optimized production builds

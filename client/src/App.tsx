@@ -10,6 +10,7 @@ import Dashboard from "@/pages/dashboard";
 import Create from "@/pages/import";
 import AppRunner from "@/pages/app-runner";
 import About from "@/pages/about";
+import Pricing from "@/pages/pricing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -38,6 +39,12 @@ function Router() {
         <div className="min-h-screen bg-background">
           <Navigation />
           <About />
+        </div>
+      </Route>
+      <Route path="/pricing">
+        <div className="min-h-screen bg-background">
+          <Navigation />
+          <Pricing />
         </div>
       </Route>
       <Route component={NotFound} />

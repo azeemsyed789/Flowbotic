@@ -196,6 +196,50 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Pricing Preview Section */}
+      <div className="bg-gradient-to-r from-primary/5 to-primary/10 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Start Building & Earning</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Monetize your automation workflows with our creator-friendly pricing model
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="text-center border-2 border-primary/20">
+              <CardContent className="p-8">
+                <div className="text-4xl font-bold text-primary mb-2">$29</div>
+                <div className="text-muted-foreground mb-4">/month</div>
+                <h3 className="text-xl font-semibold mb-4">Platform Access</h3>
+                <p className="text-muted-foreground">
+                  Create unlimited apps, publish to our marketplace, and access all platform features
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center border-2 border-green-500/20">
+              <CardContent className="p-8">
+                <div className="text-4xl font-bold text-green-600 mb-2">20%</div>
+                <div className="text-muted-foreground mb-4">commission</div>
+                <h3 className="text-xl font-semibold mb-4">Revenue Share</h3>
+                <p className="text-muted-foreground">
+                  We handle payments and take 20% commission only when your apps generate sales
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-8">
+            <Link href="/pricing">
+              <Button variant="outline" size="lg" data-testid="button-view-pricing">
+                View Full Pricing Details
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* CTA Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
@@ -203,12 +247,19 @@ export default function Home() {
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
             Upload your first n8n workflow and transform it into a beautiful web application in minutes.
           </p>
-          <Link href="/create">
-            <Button size="lg" className="text-lg px-8 py-6" data-testid="button-get-started">
-              Get Started Now
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/create">
+              <Button size="lg" className="text-lg px-8 py-6" data-testid="button-get-started">
+                Get Started Now
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/pricing">
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-see-pricing">
+                See Pricing
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

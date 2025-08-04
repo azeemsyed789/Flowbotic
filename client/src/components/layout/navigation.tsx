@@ -19,6 +19,7 @@ export default function Navigation() {
     { path: '/', label: 'Home' },
     { path: '/store', label: 'App Store' },
     { path: '/create', label: 'Create' },
+    { path: '/pricing', label: 'Pricing' },
     { path: '/about', label: 'About' },
   ];
 
