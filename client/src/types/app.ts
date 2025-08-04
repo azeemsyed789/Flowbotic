@@ -8,6 +8,10 @@ export interface App {
   createdAt: string;
   lastRun?: string;
   originalWorkflow?: any;
+  isCommunity?: boolean;
+  author?: string;
+  downloads?: number;
+  rating?: number;
 }
 
 export interface InputField {

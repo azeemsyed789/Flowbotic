@@ -1,5 +1,6 @@
 import { App } from '@/types/app';
 import { DEMO_APPS } from './demo-apps';
+import { COMMUNITY_APPS } from './community-apps';
 
 const STORAGE_KEY = 'autoflow_apps';
 
@@ -16,6 +17,11 @@ export function getStoredApps(): App[] {
     console.error('Error loading apps from storage:', error);
     return DEMO_APPS;
   }
+}
+
+export function getAllApps(): App[] {
+  const storedApps = getStoredApps();
+  return [...storedApps, ...COMMUNITY_APPS];
 }
 
 export function setStoredApps(apps: App[]): void {
@@ -47,7 +53,8 @@ export function updateAppLastRun(appId: string): void {
 }
 
 export function getAppById(appId: string): App | undefined {
-  return getStoredApps().find(app => app.id === appId);
+  const allApps = getAllApps();
+  return allApps.find(app => app.id === appId);
 }
 
 export function exportApp(appId: string): void {

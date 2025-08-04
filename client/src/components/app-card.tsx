@@ -13,7 +13,9 @@ import {
   Download, 
   Trash2,
   MoreVertical,
-  Clock
+  Clock,
+  Star,
+  Users
 } from 'lucide-react';
 import { Link as RouterLink } from 'wouter';
 import { formatDistanceToNow } from 'date-fns';
@@ -77,10 +79,10 @@ export default function AppCard({ app, onDelete, onExport }: AppCardProps) {
                 {app.name}
               </h3>
               <Badge 
-                variant={app.isDemo ? 'secondary' : 'default'}
+                variant={app.isDemo ? 'secondary' : app.isCommunity ? 'outline' : 'default'}
                 data-testid={`badge-app-type-${app.id}`}
               >
-                {app.isDemo ? 'Demo' : 'Imported'}
+                {app.isDemo ? 'Demo' : app.isCommunity ? 'Community' : 'Imported'}
               </Badge>
             </div>
           </div>
@@ -120,6 +122,29 @@ export default function AppCard({ app, onDelete, onExport }: AppCardProps) {
         <p className="text-muted-foreground text-sm mb-4" data-testid={`text-app-description-${app.id}`}>
           {app.description || 'No description provided'}
         </p>
+
+        {/* Community app metadata */}
+        {app.isCommunity && (
+          <div className="flex items-center space-x-4 text-xs text-muted-foreground mb-3">
+            {app.author && (
+              <span className="flex items-center">
+                <Users className="h-3 w-3 mr-1" />
+                by {app.author}
+              </span>
+            )}
+            {app.rating && (
+              <span className="flex items-center">
+                <Star className="h-3 w-3 mr-1 fill-yellow-400 text-yellow-400" />
+                {app.rating}
+              </span>
+            )}
+            {app.downloads && (
+              <span>
+                {app.downloads.toLocaleString()} downloads
+              </span>
+            )}
+          </div>
+        )}
         
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2 text-sm text-muted-foreground">

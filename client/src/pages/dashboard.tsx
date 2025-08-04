@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Plus, Download, Archive, CheckCircle, Zap } from 'lucide-react';
+import { Plus, Download, Archive, CheckCircle, Zap, Users } from 'lucide-react';
 import AppCard from '@/components/app-card';
 import DeleteConfirmationModal from '@/components/delete-confirmation-modal';
-import { getStoredApps, deleteApp, exportApp } from '@/utils/app-storage';
+import { getStoredApps, getAllApps, deleteApp, exportApp } from '@/utils/app-storage';
 import { useToast } from '@/hooks/use-toast';
 import { App } from '@/types/app';
 
@@ -13,26 +13,28 @@ export default function Dashboard() {
   const [apps, setApps] = useState<App[]>([]);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [appToDelete, setAppToDelete] = useState<App | null>(null);
-  const [filter, setFilter] = useState<'all' | 'user' | 'demo'>('all');
+  const [filter, setFilter] = useState<'all' | 'user' | 'demo' | 'community'>('all');
   const { toast } = useToast();
 
   useEffect(() => {
-    setApps(getStoredApps());
+    setApps(getAllApps());
   }, []);
 
   const filteredApps = apps.filter(app => {
-    if (filter === 'user') return !app.isDemo;
+    if (filter === 'user') return !app.isDemo && !app.isCommunity;
     if (filter === 'demo') return app.isDemo;
+    if (filter === 'community') return app.isCommunity;
     return true;
   });
 
-  const userApps = apps.filter(app => !app.isDemo);
+  const userApps = apps.filter(app => !app.isDemo && !app.isCommunity);
+  const communityApps = apps.filter(app => app.isCommunity);
   const activeWorkflows = userApps.length;
   const executionsToday = 24; // This would come from analytics in a real app
 
   const handleDeleteApp = (appId: string) => {
     const app = apps.find(a => a.id === appId);
-    if (app && !app.isDemo) {
+    if (app && !app.isDemo && !app.isCommunity) {
       setAppToDelete(app);
       setDeleteModalOpen(true);
     }
@@ -41,7 +43,7 @@ export default function Dashboard() {
   const confirmDelete = () => {
     if (appToDelete) {
       deleteApp(appToDelete.id);
-      setApps(getStoredApps());
+      setApps(getAllApps());
       toast({
         title: 'App deleted',
         description: `${appToDelete.name} has been deleted successfully.`,
@@ -138,13 +140,13 @@ export default function Dashboard() {
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <div className="h-10 w-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
-                  <Zap className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                  <Users className="h-6 w-6 text-purple-600 dark:text-purple-400" />
                 </div>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-muted-foreground">Executions Today</p>
-                <p className="text-2xl font-semibold text-foreground" data-testid="text-executions-today">
-                  {executionsToday}
+                <p className="text-sm font-medium text-muted-foreground">Community Apps</p>
+                <p className="text-2xl font-semibold text-foreground" data-testid="text-community-apps">
+                  {communityApps.length}
                 </p>
               </div>
             </div>
@@ -181,6 +183,14 @@ export default function Dashboard() {
             >
               Demos
             </Button>
+            <Button
+              variant={filter === 'community' ? 'default' : 'ghost'}
+              size="sm"
+              onClick={() => setFilter('community')}
+              data-testid="button-filter-community"
+            >
+              Community
+            </Button>
           </div>
         </div>
 
@@ -215,8 +225,8 @@ export default function Dashboard() {
               <AppCard
                 key={app.id}
                 app={app}
-                onDelete={!app.isDemo ? handleDeleteApp : undefined}
-                onExport={!app.isDemo ? handleExportApp : undefined}
+                onDelete={!app.isDemo && !app.isCommunity ? handleDeleteApp : undefined}
+                onExport={!app.isDemo && !app.isCommunity ? handleExportApp : undefined}
               />
             ))}
           </div>
