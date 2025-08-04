@@ -1,0 +1,124 @@
+You are a senior fullstack engineer.
+
+Build a fully functional MVP of a web platform called **Autoflow Studio** — a no-code environment that turns uploaded n8n JSON workflows into usable frontend web apps.
+
+---
+
+🧠 **Core Concept**:
+Autoflow Studio allows users to:
+1. Upload `.json` n8n workflows
+2. Auto-generate interactive frontend apps that map to those workflows
+3. Trigger the workflows via their webhook URLs
+4. Use and manage all created apps inside a personal "App Store"
+5. Export apps back into `.json` n8n workflows
+6. Browse **demo apps** that showcase how the platform works (without executing anything)
+
+---
+
+🔧 **Tech Stack**:
+- React + React Router DOM
+- TailwindCSS for styling
+- LocalStorage (for storing imported apps)
+- fetch for webhook POST requests
+- No backend needed (MVP is client-side only)
+
+---
+
+📁 **Pages to Implement**:
+
+---
+
+### 1. `/` → **Home / Dashboard Page**
+**Purpose**: Main landing screen showing the App Store
+
+**Features**:
+- Grid view of:
+  - **User-created apps**
+  - **Preloaded demo apps** (these are not real, just visual demos with mock data)
+- Each app card shows:
+  - App name
+  - Workflow source (e.g., "Imported", "Demo")
+  - Launch button → navigates to `/apps/:id`
+  - Delete (only for real apps)
+  - “Export” (only for real apps)
+
+**Demo apps** should include:
+- “Lead Scoring Engine”
+- “YouTube Script Generator”
+- “Cold Email Builder”
+- These should show sample UI and workflow summaries, but don’t need to call real webhooks.
+
+---
+
+### 2. `/import` → **Workflow Import Page**
+**Purpose**: Upload `.json` n8n files to create usable apps
+
+**Features**:
+- File upload for `.json`
+- Parse JSON to:
+  - Extract webhook URL
+  - Infer input fields from body parameters
+- Show editable input schema before saving
+- User can name the app
+- On save → stores the app config locally and redirects to `/`
+
+---
+
+### 3. `/apps/:id` → **App Runner Page**
+**Purpose**: Run the app and trigger the associated n8n workflow
+
+**Features**:
+- Dynamic form based on app's input schema
+- “Run App” button
+- Sends POST request to the app’s webhook URL with input JSON
+- Loading indicator and response preview (support JSON/text)
+- Error handling for failed requests
+- If it’s a **demo app**, disable the submit button and just show static UI
+
+---
+
+### 4. `/about` → **About / How It Works Page**
+**Purpose**: Brief explanation of what Autoflow Studio does
+
+**Features**:
+- Text content explaining:
+  - How to import workflows
+  - How generated apps work
+  - What demo apps are
+  - Security & limitations (no backend, runs client-side)
+- Link to try demo apps or import a new workflow
+
+---
+
+🧠 **Smart Behaviors**:
+- Store apps in `localStorage` under `autoflow_apps`
+- Demo apps are loaded on first visit but marked as `demo: true`
+- Export should download the original JSON of the workflow
+- Use UUIDs for app IDs
+- Disable submit for demo apps to avoid confusion
+
+---
+
+🖼 **UI Guidelines**:
+- Use a clean dark/light mode toggle (optional)
+- TailwindCSS grid layout for the App Store
+- Modals for confirmation (e.g., delete app)
+- Toasts for feedback: success, error, info
+- Mobile-responsive layout
+
+---
+
+📌 **Minimum Viable Product (MVP) Checklist**:
+- [x] User can import valid n8n `.json` workflow
+- [x] Frontend is auto-generated based on the workflow’s input structure
+- [x] App can trigger webhook and show output
+- [x] All apps are displayed in the dashboard
+- [x] User can export or delete apps
+- [x] Demo apps appear on first visit and are non-functional but interactive
+- [x] No backend required — app is fully client-side
+
+---
+
+Final output should be a full-featured, deployable React + Tailwind app. Include folder structure with `/pages`, `/components`, `/utils`, and `/data`.
+
+Your goal is to produce a beautiful, usable MVP of **Autoflow Studio** that turns automation into interactive applications.
